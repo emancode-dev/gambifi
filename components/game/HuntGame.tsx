@@ -52,6 +52,11 @@ export function HuntGame({ hunt, level, party = null }: { hunt: HuntDef; level: 
   const [distress, setDistress] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [result, setResult] = useState<{ won: boolean; gems: number } | null>(null);
+  // focus Start without scrolling the intro card (on a sideways phone the card is taller than the screen)
+  const startBtn = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    startBtn.current?.focus({ preventScroll: true });
+  }, [art]);
   const [, tick] = useState(0);
   const myName = social.profile?.display_name ?? "You";
   const base = `/world/${level.pathwayId}`;
@@ -195,7 +200,7 @@ export function HuntGame({ hunt, level, party = null }: { hunt: HuntDef; level: 
               {coop && <p className="mt-1">👥 You&apos;re hunting with friends: their trophies show on the scoreboard.</p>}
             </div>
             <div className="flex flex-wrap justify-center gap-2 pt-1">
-              <button className="pixel-btn pixel-btn-primary" onClick={start} autoFocus>
+              <button ref={startBtn} className="pixel-btn pixel-btn-primary" onClick={start}>
                 Start the hunt ▶
               </button>
               <Link href="/hub" className="pixel-btn">

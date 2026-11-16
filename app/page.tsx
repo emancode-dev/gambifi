@@ -88,7 +88,7 @@ export default function Landing() {
         </section>
 
         {/* ---------------------------------------------------------------- what's inside: a little world with everything in it circling round */}
-        <section id="features" className="scroll-mt-20 border-b-4 border-black bg-[radial-gradient(ellipse_at_center,#2c2450,#141024_70%)] py-12 text-white">
+        <section id="features" className="scroll-mt-20 overflow-hidden border-b-4 border-black bg-[radial-gradient(ellipse_at_center,#2c2450,#141024_70%)] py-12 text-white">
           <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 md:grid-cols-[1fr_1.1fr]">
             <div className="space-y-3">
               <h2 className="title-outline font-pixel text-3xl sm:text-5xl">What&apos;s inside</h2>

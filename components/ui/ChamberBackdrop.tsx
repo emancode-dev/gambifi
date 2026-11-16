@@ -3,6 +3,7 @@
 // A living backdrop for the login page: the Chamber's lounge, drawn with the real room engine, full of
 // players wandering about and chatting (friendly pretend players, nothing is sent anywhere).
 
+import { onViewportChange } from "@/lib/viewport";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useGame } from "@/components/GameProvider";
 import { BubbleLayer } from "@/components/game/BubbleLayer";
@@ -85,7 +86,7 @@ export function ChamberBackdrop() {
       c.imageSmoothingEnabled = false;
     };
     resize();
-    window.addEventListener("resize", resize);
+    const stopFitting = onViewportChange(resize);
     let last = performance.now();
     let chatAt = 0;
     let raf = 0;
@@ -123,7 +124,7 @@ export function ChamberBackdrop() {
     raf = requestAnimationFrame(frame);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
+      stopFitting();
     };
   }, [ready, scene, bots]);
 

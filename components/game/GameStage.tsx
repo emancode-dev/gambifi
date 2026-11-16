@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Input } from "@/game/engine/input";
+import { onViewportChange } from "@/lib/viewport";
 
 /**
  * Full-screen pixel canvas. Internal resolution is ~200px on the short side and scaled up crisply.
@@ -85,8 +86,8 @@ export function GameStage({
       ctx.imageSmoothingEnabled = false;
     };
     resize();
-    window.addEventListener("resize", resize);
-    window.visualViewport?.addEventListener("resize", resize);
+    // turning the phone sideways (or back) re-fits the game to the new shape
+    const stopFitting = onViewportChange(resize);
     const detach = input.attach();
 
     let raf = 0;
@@ -104,8 +105,7 @@ export function GameStage({
     raf = requestAnimationFrame(frame);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
-      window.visualViewport?.removeEventListener("resize", resize);
+      stopFitting();
       detach();
     };
   }, [input, baseH, portraitScale, cover?.w, cover?.h, cover?.minW]);

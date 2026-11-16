@@ -46,7 +46,7 @@ export default function Journey() {
       <h1 className="flex w-fit items-center gap-2 border-4 border-black bg-[#46ad55] px-3 py-1 font-pixel text-3xl text-white shadow-[4px_4px_0_#000] sm:text-4xl">🧭 Your journey</h1>
       <p className="text-muted">What you&apos;ve practised so far. Completing quests marks practice, it isn&apos;t a measure of recovery.</p>
 
-      <section className="mt-6 grid gap-3 sm:grid-cols-3">
+      <section className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
         <Stat label="Gems" value={state.rewards.crystals} icon="gem-purple" />
         <Stat label="World keys" value={state.rewards.keys} icon="key-gold" />
         <Stat label="Skills practised" value={Object.keys(state.skills).length} icon="book" />
@@ -140,13 +140,14 @@ export default function Journey() {
 /** A treasure counter: the item's picture, the number, and what it is. */
 function Stat({ label, value, icon }: { label: string; value: number; icon: ItemIcon }) {
   return (
-    <div className="flex items-center gap-3 border-4 border-black bg-[linear-gradient(#fdf0c8,#f4dca0)] p-3 shadow-[3px_3px_0_#000]">
-      <span className="flex h-12 w-12 items-center justify-center border-4 border-black bg-[#a8743c]">
-        <ItemIconImg icon={icon} className="h-8 w-8" />
+    // three side by side on phones (picture over number), a row each on bigger screens
+    <div className="flex flex-col items-center gap-1 border-4 border-black bg-[linear-gradient(#fdf0c8,#f4dca0)] p-2 text-center shadow-[3px_3px_0_#000] sm:flex-row sm:gap-3 sm:p-3 sm:text-left">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center border-4 border-black bg-[#a8743c] sm:h-12 sm:w-12">
+        <ItemIconImg icon={icon} className="h-6 w-6 sm:h-8 sm:w-8" />
       </span>
-      <span>
-        <span className="block font-pixel text-3xl leading-none">{value}</span>
-        <span className="block text-sm">{label}</span>
+      <span className="min-w-0">
+        <span className="block font-pixel text-2xl leading-none sm:text-3xl">{value}</span>
+        <span className="block text-xs leading-tight sm:text-sm">{label}</span>
       </span>
     </div>
   );

@@ -16,7 +16,7 @@ export interface ShopItem {
 
 export const SHOP: ShopItem[] = [
   { id: "boots1", slot: "boots", level: 1, name: "Swift Boots", icon: "👟", price: 30, desc: "Walk 20% faster." },
-  { id: "boots2", slot: "boots", level: 2, name: "Wind Boots", icon: "🪽", price: 70, desc: "Walk 40% faster.", requires: 1 },
+  { id: "boots2", slot: "boots", level: 2, name: "Wind Boots", icon: "💨", price: 70, desc: "Walk 40% faster.", requires: 1 },
   { id: "armor1", slot: "armor", level: 1, name: "Leather Armor", icon: "🦺", price: 40, desc: "Enemies hurt half a heart less." },
   { id: "armor2", slot: "armor", level: 2, name: "Knight Armor", icon: "🛡️", price: 90, desc: "Enemies hurt a whole heart less.", requires: 1 },
   { id: "sword2", slot: "sword", level: 2, name: "Iron Sword", icon: "⚔️", price: 35, desc: "Your sword hits twice as hard." },

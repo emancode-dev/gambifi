@@ -5,6 +5,7 @@
 //   library: the Skill Library   lounge: the Chamber's lounge
 // It fills the screen in chunky pixels and sits behind everything (it never takes clicks or keys).
 
+import { onViewportChange } from "@/lib/viewport";
 import { useEffect, useRef, useState } from "react";
 import { useGame } from "@/components/GameProvider";
 import { DEFAULT_LOOK, NO_GEAR } from "@/game/assets/paperdoll";
@@ -80,7 +81,7 @@ export function SceneBackdrop({ kind = "village" }: { kind?: Backdrop }) {
       c.imageSmoothingEnabled = false;
     };
     resize();
-    window.addEventListener("resize", resize);
+    const stopFitting = onViewportChange(resize);
     let raf = 0;
     let last = 0;
     const frame = (ms: number) => {
@@ -94,7 +95,7 @@ export function SceneBackdrop({ kind = "village" }: { kind?: Backdrop }) {
     raf = requestAnimationFrame(frame);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
+      stopFitting();
     };
   }, [ready, kind, still]);
 

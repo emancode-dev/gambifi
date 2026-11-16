@@ -266,3 +266,13 @@ body::after {
     transform: rotate(360deg);
   }
 }
+
+/* inside a parchment board everything uses the light colours, even when the phone is in dark mode
+   (otherwise buttons turn dark navy under dark text) */
+.game-board {
+  --ink: 26 22 32;
+  --panel: 255 248 232;
+  --muted: 74 60 52;
+  --line: 0 0 0;
+  color-scheme: light;
+}

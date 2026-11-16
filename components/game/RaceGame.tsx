@@ -78,6 +78,11 @@ export function RaceGame({ race, level, party = null }: { race: RaceDef; level: 
   const [hud, setHud] = useState<Hud>({ phase: "ready", count: 3, lap: 1, place: 1, time: 0, gems: 0, vehicle: race.zones[0].vehicle });
   const [toast, setToast] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);
+  // focus Start without scrolling the intro card (on a sideways phone the card is taller than the screen)
+  const startBtn = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    startBtn.current?.focus({ preventScroll: true });
+  }, [art]);
 
   // keyboard
   useEffect(() => {
@@ -307,7 +312,7 @@ export function RaceGame({ race, level, party = null }: { race: RaceDef; level: 
               Easy drive: keep going on your own when you let go of the keys
             </label>
             <div className="flex flex-wrap justify-center gap-2 pt-1">
-              <button className="pixel-btn pixel-btn-primary" onClick={start} autoFocus>
+              <button ref={startBtn} className="pixel-btn pixel-btn-primary" onClick={start}>
                 Start the race ▶
               </button>
               <button className="pixel-btn" onClick={leave}>

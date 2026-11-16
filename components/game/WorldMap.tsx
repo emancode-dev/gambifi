@@ -4,6 +4,7 @@
 // colour grade, a winding road between the ten worlds, a landmark for each, fog over locked lands.
 // Labels are real text (crisp at any size). Drag to look around; tap a world to select it.
 
+import { onViewportChange } from "@/lib/viewport";
 import { useEffect, useRef, useState } from "react";
 import { drawChar, type Look } from "@/game/assets/chibi";
 import { artReady, loadArt, makeCanvas, sheet } from "@/game/engine/art";
@@ -163,7 +164,7 @@ export function WorldMap({
       ctx.imageSmoothingEnabled = false;
     };
     resize();
-    window.addEventListener("resize", resize);
+    const stopFitting = onViewportChange(resize);
 
     const clampCam = () => {
       const maxX = MW * T - view.W / 2;
@@ -313,7 +314,7 @@ export function WorldMap({
     canvas.addEventListener("pointercancel", onUp);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
+      stopFitting();
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerup", onUp);

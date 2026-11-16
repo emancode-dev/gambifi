@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useGame } from "@/components/GameProvider";
 import { Hearts } from "@/components/game/Hud";
 import { HudButton } from "@/components/game/GameStage";
+import { Logo } from "@/components/ui/Logo";
 import { Overlay } from "@/components/game/Overlay";
 import { WorldMap, type NodeState } from "@/components/game/WorldMap";
 import { PATHWAYS } from "@/content/pathways";
@@ -77,9 +78,10 @@ export default function Hub() {
 
       {/* HUD */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-2 p-2">
-        <div className="pointer-events-auto flex gap-2">
-          <Link href="/" aria-label="Main Quest home" className="flex min-h-[40px] items-center border-4 border-black bg-[#d82800] px-3 py-1 font-pixel text-white shadow-[3px_3px_0_#000]">
-            <span className="sm:hidden">QW</span>
+        {/* on narrow phones the buttons wrap onto a second row instead of running off the screen */}
+        <div className="pointer-events-auto flex min-w-0 flex-wrap gap-1.5 sm:gap-2">
+          <Link href="/" aria-label="Main Quest home" className="flex min-h-[40px] items-center gap-1.5 border-4 border-black bg-[#d82800] px-2 py-1 font-pixel text-white shadow-[3px_3px_0_#000] sm:px-3">
+            <Logo size={22} />
             <span className="hidden sm:inline">Main Quest</span>
           </Link>
           <HudButton onClick={() => router.push("/shop")} label="Shop">🛒<span className="hidden sm:inline">&nbsp;Shop</span></HudButton>
@@ -87,8 +89,8 @@ export default function Hub() {
           <HudButton onClick={() => router.push("/chamber")} label="Discussion Chamber">💬<span className="hidden sm:inline">&nbsp;Chamber</span></HudButton>
           <HudButton onClick={() => router.push("/arena")} label="Training Arena">⚔<span className="hidden sm:inline">&nbsp;Arena</span></HudButton>
         </div>
-        <div className="pointer-events-auto flex flex-col items-end gap-1">
-          <div className="flex gap-2">
+        <div className="pointer-events-auto flex shrink-0 flex-col items-end gap-1">
+          <div className="flex gap-1.5 sm:gap-2">
             <span className="flex min-h-[40px] items-center border-4 border-black bg-[#fcc838] px-2 font-pixel text-sm text-black shadow-[3px_3px_0_#000]">
               <span className="text-[#a8105c]">◆</span>&nbsp;{state.rewards.crystals}
             </span>

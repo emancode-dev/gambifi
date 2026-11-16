@@ -16,7 +16,6 @@ export function SiteHeader({ sections = false }: { sections?: boolean }) {
     ? [
         ["#features", "Features"],
         ["#worlds", "Worlds"],
-        ["#how", "How it works"],
         ["#safety", "Safety"],
       ]
     : [];

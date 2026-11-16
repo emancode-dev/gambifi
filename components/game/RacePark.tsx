@@ -244,8 +244,9 @@ export function RacePark({ party = null }: { party?: string | null }) {
           <span className="text-[#a8105c]">◆</span>&nbsp;{state.rewards.crystals}
         </span>
       </div>
-      <p className="pointer-events-none absolute inset-x-0 bottom-3 z-10 mx-auto w-fit max-w-[90%] border-4 border-black bg-white px-3 py-1 text-center text-sm text-black shadow-[3px_3px_0_#000] md:bottom-4">
-        {toast ?? (near !== null ? `${RACES[near].arena}: press E (or the button) to race!` : "Walk onto a start line and press E to race.")}
+      {/* on phones the hint sits above the thumbstick and the action button, not under them */}
+      <p className="pointer-events-none absolute inset-x-0 bottom-32 z-10 mx-auto w-fit max-w-[90%] border-4 border-black bg-white px-3 py-1 text-center text-sm text-black shadow-[3px_3px_0_#000] md:bottom-4">
+        {toast ?? (near !== null ? `${RACES[near].arena}: press E (or tap Race) to race!` : "Walk onto a start line, then press E (or tap Race).")}
       </p>
       <TouchControls input={input} actionLabel={near !== null ? "Race" : null} />
     </div>
