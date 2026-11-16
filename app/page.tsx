@@ -6,6 +6,7 @@ import { PixelSprite } from "@/components/ui/PixelSprite";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { WorldThumb } from "@/components/ui/WorldThumb";
 import { Logo } from "@/components/ui/Logo";
+import { InstallAppButton } from "@/components/ui/InstallApp";
 import { TAGLINE } from "@/components/landing/Showreel";
 import { FeatureTrail, MapBackdrop, MazeScene, OrbitGlobe, type Feature } from "@/components/landing/Sections";
 import { NPCS } from "@/game/assets/sprites";
@@ -64,6 +65,8 @@ export default function Landing() {
                     Create a free account
                   </Link>
                 )}
+                {/* only shows where the game can be installed (and isn't already) */}
+                <InstallAppButton />
               </div>
               {configured && user && (
                 <p className="text-sm text-[#1a1620]">

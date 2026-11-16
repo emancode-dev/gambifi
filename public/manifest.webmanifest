@@ -1,10 +1,19 @@
 {
+  "id": "/",
   "name": "Main Quest",
   "short_name": "Main Quest",
   "description": "Your main character era starts here. A pixel adventure for levelling up real-life wellbeing skills.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#faf3e4",
+  "orientation": "any",
+  "background_color": "#2b2436",
   "theme_color": "#2b2436",
-  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "categories": ["games", "health", "education"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { InstallAppButton } from "@/components/ui/InstallApp";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -56,7 +57,10 @@ export default function SettingsPage() {
 
   return (
     <PageShell>
-      <h1 className="title-outline font-pixel text-4xl">Settings</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="title-outline font-pixel text-4xl">Settings</h1>
+        <InstallAppButton className="pixel-btn pixel-btn-gold" />
+      </div>
 
       <section className="pixel-panel mt-5 p-4">
         <h2 className="mb-3 font-pixel text-xl">Comfort & accessibility</h2>

@@ -1,12 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import { GameProvider } from "@/components/GameProvider";
 import { SocialProvider } from "@/components/social/SocialProvider";
+import { PwaSetup } from "@/components/ui/InstallApp";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Main Quest",
   description: "Your main character era starts here. Ten pixel worlds to race, battle, hunt and build in, while you level up real-life wellbeing skills. Not a diagnostic tool or treatment.",
   manifest: "/manifest.webmanifest",
+  // installed on an iPhone or iPad: full screen, with the game's own icon and name
+  appleWebApp: { capable: true, title: "Main Quest", statusBarStyle: "black-translucent" },
+  icons: { apple: "/icons/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = {
@@ -33,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 pixel-btn">
           Skip to content
         </a>
+        <PwaSetup />
         <GameProvider>
           <SocialProvider>{children}</SocialProvider>
         </GameProvider>
