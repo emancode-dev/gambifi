@@ -1,0 +1,268 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-pixel: "Pixelify Sans", ui-monospace, monospace;
+  --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  /* Classic platformer palette: sky blue, brick, grass green, coin gold, bold red. */
+  --ink: 0 0 0;
+  --paper: 92 148 252; /* sky */
+  --panel: 255 255 255;
+  --line: 0 0 0;
+  --accent: 216 40 0; /* red */
+  --calm: 0 128 0; /* grass green (darkened for text contrast) */
+  --gold: 252 188 60;
+  --muted: 28 28 60;
+  --brick: 200 76 12;
+  --brick-light: 252 152 56;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    /* night-time village */
+    --ink: 255 255 255;
+    --paper: 20 28 72;
+    --panel: 36 44 96;
+    --line: 0 0 0;
+    --accent: 232 64 24;
+    --calm: 40 160 40;
+    --muted: 190 200 230;
+    color-scheme: dark;
+  }
+}
+
+:root[data-contrast="high"] {
+  --ink: 0 0 0;
+  --paper: 255 255 255;
+  --panel: 255 255 255;
+  --line: 0 0 0;
+  --accent: 160 60 0;
+  --calm: 0 90 80;
+  --muted: 40 40 40;
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: rgb(var(--paper));
+  color: rgb(var(--ink));
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+  line-height: 1.55;
+  /* pixel clouds drifting across the sky */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='260' shape-rendering='crispEdges'%3E%3Cg fill='%23000'%3E%3Crect x='39' y='39' width='58' height='22'/%3E%3Crect x='23' y='55' width='106' height='22'/%3E%3Crect x='7' y='71' width='146' height='26'/%3E%3Crect x='319' y='139' width='42' height='18'/%3E%3Crect x='303' y='153' width='78' height='18'/%3E%3Crect x='291' y='167' width='110' height='22'/%3E%3C/g%3E%3Cg fill='%23fcfcfc'%3E%3Crect x='40' y='40' width='56' height='20'/%3E%3Crect x='24' y='56' width='104' height='20'/%3E%3Crect x='8' y='72' width='144' height='24'/%3E%3Crect x='320' y='140' width='40' height='16'/%3E%3Crect x='304' y='154' width='76' height='16'/%3E%3Crect x='292' y='168' width='108' height='20'/%3E%3C/g%3E%3Cg fill='%23bcd8fc'%3E%3Crect x='12' y='92' width='136' height='4'/%3E%3Crect x='296' y='184' width='100' height='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  padding-bottom: 40px;
+}
+
+/* brick-and-grass ground strip along the bottom of every page */
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 32px;
+  z-index: -1;
+  background:
+    linear-gradient(rgb(128 208 16) 0 5px, rgb(0 168 0) 5px 8px, transparent 8px),
+    linear-gradient(90deg, #5c1800 1px, transparent 1px) 0 8px / 16px 12px,
+    linear-gradient(#5c1800 1px, transparent 1px) 0 8px / 16px 12px,
+    linear-gradient(rgb(var(--brick-light)) 0 2px, rgb(var(--brick)) 2px);
+}
+
+/* Night-time village: twinkling pixel stars instead of clouds. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-contrast="high"]) body {
+    background-image:
+      radial-gradient(2px 2px at 40px 60px, #fcfcfc 50%, transparent 51%),
+      radial-gradient(2px 2px at 190px 30px, #fcbc3c 50%, transparent 51%),
+      radial-gradient(2px 2px at 300px 140px, #fcfcfc 50%, transparent 51%),
+      radial-gradient(3px 3px at 420px 80px, #bcd8fc 50%, transparent 51%),
+      radial-gradient(2px 2px at 110px 200px, #fcfcfc 50%, transparent 51%),
+      radial-gradient(2px 2px at 360px 230px, #fcbc3c 50%, transparent 51%);
+    background-size: 480px 260px;
+  }
+}
+
+:root[data-contrast="high"] body {
+  background-image: none;
+}
+
+/* White pixel title with a chunky black outline, for headings on the sky. */
+.title-outline {
+  color: #fff;
+  text-shadow:
+    3px 0 0 #000, -3px 0 0 #000, 0 3px 0 #000, 0 -3px 0 #000,
+    3px 3px 0 #000, -3px 3px 0 #000, 3px -3px 0 #000, -3px -3px 0 #000,
+    5px 5px 0 rgb(0 0 0 / 0.35);
+  letter-spacing: 0.02em;
+}
+:root[data-contrast="high"] .title-outline {
+  color: #000;
+  text-shadow: none;
+}
+
+:focus-visible {
+  outline: 3px solid rgb(var(--gold));
+  outline-offset: 2px;
+}
+
+@layer components {
+  .pixel-panel {
+    @apply bg-panel border-4 border-line;
+    box-shadow: 5px 5px 0 0 rgb(0 0 0 / 0.55);
+  }
+  .pixel-btn {
+    @apply inline-flex items-center justify-center gap-2 border-4 border-line bg-panel px-4 py-2 font-pixel text-ink transition-transform;
+    box-shadow: 3px 3px 0 0 rgb(var(--line));
+    min-height: 44px;
+  }
+  .pixel-btn:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 0 rgb(var(--line));
+  }
+  .pixel-btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 0 rgb(var(--line));
+  }
+  .pixel-btn:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+  .pixel-btn-primary {
+    @apply bg-accent text-white;
+  }
+  .pixel-btn-calm {
+    @apply bg-calm text-white;
+  }
+  .pixel-btn-gold {
+    background: rgb(var(--gold));
+    color: #000;
+  }
+  .chip {
+    @apply border-4 border-line bg-panel px-3 py-2 text-left;
+    min-height: 44px;
+    box-shadow: 2px 2px 0 0 rgb(var(--line));
+  }
+  .chip[aria-pressed="true"],
+  .chip[aria-checked="true"] {
+    @apply bg-calm text-white;
+  }
+  .pixelated {
+    image-rendering: pixelated;
+  }
+}
+
+/* Reduced motion: honour both the OS setting and the in-game toggle. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+:root[data-reduced-motion="true"] *,
+:root[data-reduced-motion="true"] *::before,
+:root[data-reduced-motion="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@keyframes glow {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+.animate-glow {
+  animation: glow 2.4s ease-in-out infinite;
+}
+
+/* Clue scroll drops in */
+@keyframes drop {
+  from { transform: translateY(-16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Pixelify Sans merges "fi" into one glyph; keep letters separate. */
+.font-pixel,
+.pixel-btn {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0;
+}
+
+/* the landing page showreel: each world's name rises in slowly */
+@keyframes reel-in {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  35% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* pages sit on a wooden-framed parchment board, over live game scenery (components/ui/SceneBackdrop) */
+.game-board {
+  position: relative;
+  color: #1a1620;
+  background: #f4e4c4;
+  border: 4px solid #000;
+  box-shadow:
+    inset 0 0 0 4px #c8945c,
+    inset 0 0 0 8px #8c5c34,
+    6px 6px 0 rgb(0 0 0 / 0.55);
+  padding: 22px 18px;
+}
+@media (min-width: 640px) {
+  .game-board {
+    padding: 28px 28px;
+  }
+}
+.game-board .pixel-panel {
+  background: #fff8e8;
+  color: #1a1620;
+}
+.game-board .text-muted {
+  color: #4a3c34;
+}
+/* little nails in the board's corners */
+.game-board::before,
+.game-board::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  background: #5c3c1c;
+  box-shadow: 0 0 0 1px #000;
+}
+.game-board::before {
+  left: 10px;
+}
+.game-board::after {
+  right: 10px;
+}
+
+/* the shop's wooden shelves */
+.shop-shelf {
+  background: linear-gradient(#e8c890, #d8b070);
+  border: 4px solid #000;
+  box-shadow: inset 0 -10px 0 #8c5c34, inset 0 -14px 0 #6c4424, 4px 4px 0 rgb(0 0 0 / 0.5);
+  padding: 10px 10px 18px;
+}
+
+/* the landing page globe's orbiting items */
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
