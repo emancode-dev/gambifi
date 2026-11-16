@@ -45,7 +45,7 @@ export interface Settings {
   intensity: Intensity;
   reducedMotion: boolean;
   highContrast: boolean;
-  textScale: 1 | 1.15 | 1.3;
+  textScale: 0.8 | 0.9 | 1 | 1.15 | 1.3;
   sound: boolean;
 }
 

@@ -222,12 +222,13 @@ export function DialogueBox({ speaker, name, text, more, onNext }: { speaker?: R
   );
 }
 
-export function HudButton({ children, onClick, label }: { children: React.ReactNode; onClick: () => void; label?: string }) {
+export function HudButton({ children, onClick, label, disabled }: { children: React.ReactNode; onClick: () => void; label?: string; disabled?: boolean }) {
   return (
     <button
       onClick={onClick}
       aria-label={label}
-      className="min-h-[40px] border-4 border-black bg-white px-3 py-1 font-pixel text-sm text-black shadow-[3px_3px_0_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+      disabled={disabled}
+      className="disabled:opacity-50 min-h-[40px] border-4 border-black bg-white px-3 py-1 font-pixel text-sm text-black shadow-[3px_3px_0_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
     >
       {children}
     </button>

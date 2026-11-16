@@ -35,11 +35,12 @@ export function SettingsForm() {
       <Toggle label="High contrast" desc="Black-on-white colours." checked={s.highContrast} onChange={(v) => set("highContrast", v)} />
 
       <fieldset>
-        <legend className="font-bold">Text size</legend>
-        <div className="mt-1 flex gap-2" role="radiogroup" aria-label="Text size">
-          {([1, 1.15, 1.3] as const).map((v, i) => (
+        <legend className="font-bold">Size of everything</legend>
+        <p className="mb-2 text-sm text-muted">Makes text, buttons, cards and menus smaller or bigger. Smaller fits more on a phone screen.</p>
+        <div className="mt-1 flex flex-wrap gap-2" role="radiogroup" aria-label="Size of everything">
+          {([0.8, 0.9, 1, 1.15, 1.3] as const).map((v, i) => (
             <button key={v} type="button" role="radio" aria-checked={s.textScale === v} onClick={() => set("textScale", v)} className="chip">
-              {["Normal", "Large", "Larger"][i]}
+              {["Smallest", "Small", "Normal", "Large", "Larger"][i]}
             </button>
           ))}
         </div>

@@ -21,6 +21,7 @@ export default function Hub() {
   const router = useRouter();
   const [selected, setSelected] = useState<number | null>(null);
   const [menu, setMenu] = useState(false);
+  const [cardHidden, setCardHidden] = useState(false);
 
   useEffect(() => {
     if (ready && !state.onboarded) router.replace("/onboarding");
@@ -54,13 +55,13 @@ export default function Hub() {
         selected={selected}
         avatar={state.avatar}
         still={state.settings.reducedMotion}
-        onSelect={(i) => (selected === i && states[i] !== "locked" && states[i] !== "soon" ? router.push(`/world/${PATHWAYS[i].id}`) : setSelected(i))}
+        onSelect={(i) => (setCardHidden(false), selected === i && states[i] !== "locked" && states[i] !== "soon" ? router.push(`/world/${PATHWAYS[i].id}`) : setSelected(i))}
       />
 
       {/* keyboard / screen-reader access to every world */}
       <nav className="sr-only focus-within:not-sr-only focus-within:absolute focus-within:left-2 focus-within:top-16 focus-within:z-30 focus-within:flex focus-within:flex-col focus-within:gap-1" aria-label="Worlds">
         {PATHWAYS.map((p, i) => (
-          <button key={p.id} className="pixel-btn min-h-[32px] py-0 text-sm" onFocus={() => setSelected(i)} onClick={() => states[i] !== "locked" && states[i] !== "soon" && router.push(`/world/${p.id}`)}>
+          <button key={p.id} className="pixel-btn min-h-[32px] py-0 text-sm" onFocus={() => (setCardHidden(false), setSelected(i))} onClick={() => states[i] !== "locked" && states[i] !== "soon" && router.push(`/world/${p.id}`)}>
             {i + 1}. {p.world}, {states[i]}
           </button>
         ))}
@@ -101,8 +102,16 @@ export default function Hub() {
       </div>
 
       {/* selected world */}
-      {sel && selState && (
+      {sel && selState && !cardHidden && (
         <div className="absolute bottom-3 left-3 right-3 z-20 flex flex-wrap items-center gap-3 border-4 border-black bg-[#fcf0c8] p-3 text-black shadow-[5px_5px_0_#000] sm:left-auto sm:w-[360px]" aria-live="polite">
+          <button
+            type="button"
+            onClick={() => setCardHidden(true)}
+            aria-label="Close this card"
+            className="absolute -right-3 -top-3 flex h-8 w-8 items-center justify-center border-4 border-black bg-[#d82800] font-pixel text-sm text-white shadow-[2px_2px_0_#000]"
+          >
+            ✕
+          </button>
           <div className="min-w-0 flex-1">
             <p className="font-pixel text-xs uppercase text-[#a8105c]">Chapter {selected! + 1}</p>
             <p className="font-pixel text-lg leading-tight">{sel.world}</p>

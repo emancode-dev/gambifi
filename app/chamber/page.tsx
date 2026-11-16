@@ -22,6 +22,7 @@ import { effectiveLook, gearFrom } from "@/lib/state";
 import { getSupabase, supabaseConfigured } from "@/lib/supabase/client";
 import { checkText, dmTopic, shareLook, useFriends } from "@/lib/social";
 import { useRoomNet } from "@/lib/room-net";
+import { CallPanel, useCall, useVoiceNote, useVoiceNoteInbox } from "@/components/social/Call";
 
 interface Msg {
   id: string;
@@ -30,6 +31,9 @@ interface Msg {
   body: string;
   created_at: string;
   local?: boolean;
+  /** a voice note (private rooms only, kept in memory for this visit) */
+  audio?: string;
+  secs?: number;
 }
 
 const RULES_KEY = "qw-chamber-rules";
@@ -160,7 +164,24 @@ function ChamberRoom({ withId }: { withId: string | null }) {
       if (!isPrivate) return;
       setMsgs((m) => [...m.slice(-59), { id: `${Date.now()}-${from}`, user_id: from, display_name: friendName, body: text, created_at: new Date().toISOString(), local: true }]);
     },
+    onEvent: (event, data, from) => {
+      // calls and voice notes only ever come from the friend whose private room this is
+      if (!isPrivate || from !== withId) return;
+      if (event.startsWith("call-")) call.onSignal(event, data);
+      else if (event === "vn") voiceInbox(data, from);
+    },
   });
+
+  const call = useCall(net.emit, setNote);
+  const addVoiceNote = (url: string, secs: number, from: string, name: string) =>
+    setMsgs((m) => [...m.slice(-59), { id: `${Date.now()}-vn-${from}`, user_id: from, display_name: name, body: "🎤 Voice note", audio: url, secs, created_at: new Date().toISOString(), local: true }]);
+  const voice = useVoiceNote(net.emit, (url, secs) => addVoiceNote(url, secs, me, profile.display_name), setNote);
+  const voiceInbox = useVoiceNoteInbox((url, secs, from) => {
+    addVoiceNote(url, secs, from, friendName);
+    scene.say(from, "🎤 sent a voice note");
+    setLogOpen(true);
+  });
+  const friendHere = isPrivate && net.peers.some((p) => p.id === withId);
 
   // public rooms: stored messages, live
   useEffect(() => {
@@ -255,6 +276,12 @@ function ChamberRoom({ withId }: { withId: string | null }) {
           {isPrivate ? (
             <>
               <span className="flex min-h-[40px] items-center border-4 border-black bg-[#f4d8e4] px-2 font-pixel text-sm text-black shadow-[3px_3px_0_#000]">🔒 Private room with {friendName}</span>
+              <HudButton onClick={() => (friendHere ? call.start(false) : setNote(`${friendName} needs to be in this room to call.`))} label={`Voice call ${friendName}`} disabled={call.phase !== "idle"}>
+                📞<span className="hidden sm:inline">&nbsp;Call</span>
+              </HudButton>
+              <HudButton onClick={() => (friendHere ? call.start(true) : setNote(`${friendName} needs to be in this room to video call.`))} label={`Video call ${friendName}`} disabled={call.phase !== "idle"}>
+                📹<span className="hidden sm:inline">&nbsp;Video</span>
+              </HudButton>
               <HudButton onClick={() => router.push("/chamber")}>Lounge</HudButton>
             </>
           ) : (
@@ -286,6 +313,12 @@ function ChamberRoom({ withId }: { withId: string | null }) {
           {msgs.map((m) => (
             <li key={m.id} className="border-2 border-black bg-white p-1">
               <span className="font-bold">{m.display_name}</span>: <span className="break-words">{m.body}</span>
+              {m.audio && (
+                <span className="mt-1 flex items-center gap-1">
+                  <audio controls src={m.audio} preload="metadata" className="h-8 min-w-0 flex-1" aria-label={`Voice note from ${m.display_name}, ${m.secs ?? 0} seconds`} />
+                  <span className="text-xs text-black/70">{m.secs ?? 0}s</span>
+                </span>
+              )}
               <span className="ml-1 text-xs">
                 {m.user_id === me ? (
                   !m.local && <button className="underline" onClick={() => getSupabase()?.from("chamber_messages").delete().eq("id", m.id)}>delete</button>
@@ -309,10 +342,29 @@ function ChamberRoom({ withId }: { withId: string | null }) {
           send();
         }}
       >
+        {voice.recording ? (
+          <>
+            <p className="flex min-w-0 flex-1 items-center gap-2 border-4 border-black bg-white px-3 py-2 text-base text-black shadow-[3px_3px_0_#000]" aria-live="polite">
+              <span className="animate-pulse text-[#d82800]" aria-hidden>●</span> Recording {voice.secs}s / {voice.max}s
+            </p>
+            <button type="button" className="pixel-btn" onClick={voice.cancel} aria-label="Cancel the voice note">✕</button>
+            <button type="button" className="pixel-btn pixel-btn-primary" onClick={voice.send}>Send 🎤</button>
+          </>
+        ) : (
+          <>
         <label className="sr-only" htmlFor="chat">Message</label>
         <input id="chat" className="min-w-0 flex-1 border-4 border-black bg-white px-3 py-2 text-base text-black shadow-[3px_3px_0_#000]" value={draft} maxLength={280} onChange={(e) => setDraft(e.target.value)} placeholder={isPrivate ? `Say something to ${friendName}...` : "Say something kind..."} autoComplete="off" />
+        {isPrivate && (
+          <button type="button" className="pixel-btn" onClick={() => (friendHere ? voice.start() : setNote(`${friendName} needs to be in this room to get a voice note.`))} aria-label="Record a voice note" title="Voice note">
+            🎤
+          </button>
+        )}
         <button className="pixel-btn pixel-btn-primary" type="submit">Send</button>
+          </>
+        )}
       </form>
+
+      {isPrivate && <CallPanel call={call} friendName={friendName} />}
 
       <TouchControls input={input} actionLabel={null} />
 

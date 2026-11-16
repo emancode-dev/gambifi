@@ -59,6 +59,9 @@ export function WorldGame({ pathwayId, party = null }: { pathwayId: string; part
   const rooms = useMemo(() => roomsFor(pathwayId), [pathwayId]);
   const stats = useMemo(() => statsFrom(state.inv), [state.inv]);
   const [near, setNear] = useState<Near>(null);
+  // a card the player closed stays closed until they walk up to something else
+  const [closedCard, setClosedCard] = useState<string | null>(null);
+  const nearKey = near ? `${near.type}-${"i" in near ? near.i : ""}` : null;
   const [menu, setMenu] = useState<"none" | "menu" | "houses" | "shop">("none");
   const [fainted, setFainted] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -333,8 +336,11 @@ export function WorldGame({ pathwayId, party = null }: { pathwayId: string; part
         </button>
       )}
 
-      {near?.type === "house" && nh && room && menu === "none" && (
+      {near?.type === "house" && nh && room && menu === "none" && closedCard !== nearKey && (
         <div className="absolute inset-x-3 top-[4.5rem] z-20 mx-auto max-w-md border-4 border-black bg-[#fcf0c8] p-3 shadow-[4px_4px_0_#000]" aria-live="polite">
+          <button type="button" onClick={() => setClosedCard(nearKey)} aria-label="Close this card" className="absolute -right-3 -top-3 flex h-8 w-8 items-center justify-center border-4 border-black bg-[#d82800] font-pixel text-sm text-white shadow-[2px_2px_0_#000]">
+            ✕
+          </button>
           <p className="font-pixel text-lg leading-tight text-black">
             {nh.number}. {nh.name}
           </p>
@@ -353,8 +359,11 @@ export function WorldGame({ pathwayId, party = null }: { pathwayId: string; part
           )}
         </div>
       )}
-      {near?.type === "shop" && menu === "none" && (
+      {near?.type === "shop" && menu === "none" && closedCard !== nearKey && (
         <div className="absolute inset-x-3 top-[4.5rem] z-20 mx-auto flex max-w-sm items-center justify-between gap-2 border-4 border-black bg-[#fcf0c8] p-3 shadow-[4px_4px_0_#000]">
+          <button type="button" onClick={() => setClosedCard(nearKey)} aria-label="Close this card" className="absolute -right-3 -top-3 flex h-8 w-8 items-center justify-center border-4 border-black bg-[#d82800] font-pixel text-sm text-white shadow-[2px_2px_0_#000]">
+            ✕
+          </button>
           <p className="font-pixel text-black">🛒 Toolkit Shop</p>
           <button className="pixel-btn pixel-btn-gold min-h-[36px] py-1" onClick={() => setMenu("shop")}>
             Open (E)
