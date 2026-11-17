@@ -34,7 +34,12 @@ function friendly(msg: string) {
   if (m.includes("email not confirmed")) return "Please confirm your email first. We sent you a link when you signed up.";
   if (m.includes("already registered") || m.includes("already been registered")) return "There's already an account with that email. Try signing in.";
   if (m.includes("password should be")) return "Please use a password with at least 8 characters.";
+  if (m.includes("email rate limit")) return "We've sent too many emails in the last hour. Please try again a bit later.";
   if (m.includes("rate limit")) return "Too many tries in a row. Please wait a minute and try again.";
+  // Supabase's built-in mailer only sends to the project team until the site sets up its own email (SMTP)
+  if (m.includes("not authorized") || m.includes("sending confirmation") || m.includes("sending magic link") || m.includes("error sending"))
+    return "We couldn't send the email to that address right now. Please try again later, or play without an account for now.";
+  if (m.includes("signups not allowed") || m.includes("signup is disabled")) return "New accounts can't be made right now. You can still play without one.";
   return msg;
 }
 

@@ -93,6 +93,10 @@ function LoginForm() {
           <button className="pixel-btn justify-center" onClick={() => signOut().then(() => router.refresh())}>
             Log out
           </button>
+          {/* signed in already, but wants another account: log out and open the new-account form */}
+          <button className="text-sm underline" onClick={() => signOut().then(() => setMode("signup"))}>
+            Create a different account
+          </button>
         </div>
       </div>
     );
