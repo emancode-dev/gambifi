@@ -24,3 +24,23 @@ export function onViewportChange(fit: () => void): () => void {
     screen.orientation?.removeEventListener?.("change", rotated);
   };
 }
+
+/**
+ * While a game is on screen: stop pinch-zoom (iPhones ignore touch-action for it, and a zoomed page
+ * leaves the controls off screen), pull-to-refresh, and long-press text selection (see .qw-playing).
+ * Counted, so two stages at once (or a quick remount) don't undo each other.
+ */
+let playing = 0;
+export function holdPhoneGestures(): () => void {
+  const block = (e: Event) => e.preventDefault();
+  const pinch = (e: TouchEvent) => e.touches.length > 1 && e.preventDefault();
+  playing++;
+  document.documentElement.classList.add("qw-playing");
+  document.addEventListener("gesturestart", block);
+  document.addEventListener("touchmove", pinch, { passive: false });
+  return () => {
+    document.removeEventListener("gesturestart", block);
+    document.removeEventListener("touchmove", pinch);
+    if (--playing === 0) document.documentElement.classList.remove("qw-playing");
+  };
+}

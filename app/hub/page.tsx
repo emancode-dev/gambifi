@@ -13,6 +13,7 @@ import { PATHWAYS } from "@/content/pathways";
 import { levelsFor } from "@/content/catalogue";
 import { BIOME_GROUND, CHAPTERS, WORLDS } from "@/content/worlds";
 import { worldDone, worldUnlocked } from "@/lib/state";
+import { holdPhoneGestures } from "@/lib/viewport";
 import { useSocial } from "@/components/social/SocialProvider";
 
 export default function Hub() {
@@ -27,6 +28,9 @@ export default function Hub() {
     if (ready && !state.onboarded) router.replace("/onboarding");
     else if (ready && !state.avatar) router.replace("/character");
   }, [ready, state.onboarded, state.avatar, router]);
+
+  // dragging the map shouldn't pinch-zoom or pull-to-refresh the page on phones
+  useEffect(() => holdPhoneGestures(), []);
 
   const states: NodeState[] = useMemo(() => {
     const current = PATHWAYS.findIndex((p) => p.playable && worldUnlocked(state, p.id) && !worldDone(state, p.id));
@@ -78,7 +82,7 @@ export default function Hub() {
       </div>
 
       {/* HUD */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-2 p-2">
+      <div className="hud-top pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-2">
         {/* on narrow phones the buttons wrap onto a second row instead of running off the screen */}
         <div className="pointer-events-auto flex min-w-0 flex-wrap gap-1.5 sm:gap-2">
           <Link href="/" aria-label="Main Quest home" className="flex min-h-[40px] items-center gap-1.5 border-4 border-black bg-[#d82800] px-2 py-1 font-pixel text-white shadow-[3px_3px_0_#000] sm:px-3">
@@ -103,7 +107,7 @@ export default function Hub() {
 
       {/* selected world */}
       {sel && selState && !cardHidden && (
-        <div className="absolute bottom-3 left-3 right-3 z-20 flex flex-wrap items-center gap-3 border-4 border-black bg-[#fcf0c8] p-3 text-black shadow-[5px_5px_0_#000] sm:left-auto sm:w-[360px]" aria-live="polite">
+        <div className="absolute z-20 flex flex-wrap items-center gap-3 border-4 border-black bg-[#fcf0c8] p-3 text-black shadow-[5px_5px_0_#000] sm:!left-auto sm:w-[360px]" style={{ bottom: "calc(0.75rem + var(--safe-b))", left: "calc(0.75rem + var(--safe-l))", right: "calc(0.75rem + var(--safe-r))" }} aria-live="polite">
           <button
             type="button"
             onClick={() => setCardHidden(true)}

@@ -426,7 +426,7 @@ export function HouseGame({ room, level, party = null, follow = false, run = fal
       )}
 
       {/* top HUD (kept clear of notches) */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 p-2" style={{ paddingTop: "max(0.5rem, env(safe-area-inset-top))", paddingLeft: "max(0.5rem, env(safe-area-inset-left))", paddingRight: "max(0.5rem, env(safe-area-inset-right))" }}>
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 hud-top">
         <div className="flex items-start justify-between gap-2">
           <div className="pointer-events-auto flex gap-2">
             <HudButton onClick={leave} label="Exit to the map">◀</HudButton>

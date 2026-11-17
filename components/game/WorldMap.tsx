@@ -150,8 +150,10 @@ export function WorldMap({
     let userPanUntil = 0;
 
     const resize = () => {
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
+      // the box the map is really drawn in (window.innerHeight can lag behind it on iPhones)
+      const box = (canvas.parentElement ?? canvas).getBoundingClientRect();
+      const vw = Math.round(box.width) || window.innerWidth;
+      const vh = Math.round(box.height) || window.innerHeight;
       const portrait = vh > vw;
       // more of the map on big screens, still chunky on phones
       const H = portrait ? Math.round(Math.min(420, 300 * (vh / vw) * 0.62)) : Math.min(420, Math.max(260, Math.round(vh / 2.5)));
@@ -165,6 +167,8 @@ export function WorldMap({
     };
     resize();
     const stopFitting = onViewportChange(resize);
+    const watchBox = new ResizeObserver(resize);
+    if (canvas.parentElement) watchBox.observe(canvas.parentElement);
 
     const clampCam = () => {
       const maxX = MW * T - view.W / 2;
@@ -315,6 +319,7 @@ export function WorldMap({
     return () => {
       cancelAnimationFrame(raf);
       stopFitting();
+      watchBox.disconnect();
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerup", onUp);

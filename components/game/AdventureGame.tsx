@@ -234,7 +234,7 @@ export function AdventureGame({ chapter, level, party = null, quest }: { chapter
       />
 
       {/* top HUD */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 p-2" style={{ paddingTop: "max(0.5rem, env(safe-area-inset-top))" }}>
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 hud-top">
         <div className="flex items-start justify-between gap-2">
           <div className="pointer-events-auto flex flex-col gap-1">
             <Hearts halves={sim.hearts} small />
@@ -296,7 +296,8 @@ export function AdventureGame({ chapter, level, party = null, quest }: { chapter
       {playing && (
         <button
           aria-label="Swing sword"
-          className="absolute bottom-28 right-6 z-10 h-16 w-16 touch-none rounded-full border-4 border-black bg-[#3c8cf8] font-pixel text-2xl text-white shadow-[0_4px_0_#000] active:translate-y-1 active:shadow-none [@media(pointer:fine)]:hidden"
+          style={{ bottom: "calc(7rem + var(--safe-b))", right: "calc(1.5rem + var(--safe-r))" }}
+          className="absolute z-10 h-16 w-16 touch-none rounded-full border-4 border-black bg-[#3c8cf8] font-pixel text-2xl text-white shadow-[0_4px_0_#000] active:translate-y-1 active:shadow-none [@media(pointer:fine)]:hidden"
           onPointerDown={(e) => {
             e.preventDefault();
             input.pressAttack();

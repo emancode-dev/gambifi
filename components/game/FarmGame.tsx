@@ -158,7 +158,7 @@ export function FarmGame() {
     <div className="fixed inset-0 overflow-hidden bg-black" style={{ touchAction: "none", height: "100dvh" }}>
       <GameStage input={input} frozen={!!dialog || paused || finale} update={step} draw={draw} onAction={() => (dialog ? advance() : sim.actionLabel() ? (actionQ.current = true) : input.pressAttack())} label="Your farm in the Garden of Self." />
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-start justify-between gap-2 p-2" style={{ paddingTop: "max(0.5rem, env(safe-area-inset-top))" }}>
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-start justify-between gap-2 hud-top">
         <div className="pointer-events-auto flex flex-wrap gap-2">
           <HudButton onClick={() => router.push("/hub")} label="Back to the world map">◀</HudButton>
           <span className={`${chip} bg-[#c8f0b0]`}>🌻 Garden of Self · {Math.min(sim.stage + 1, QUESTS_PER_WORLD)}/{QUESTS_PER_WORLD}</span>

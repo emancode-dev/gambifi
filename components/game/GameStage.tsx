@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Input } from "@/game/engine/input";
-import { onViewportChange } from "@/lib/viewport";
+import { holdPhoneGestures, onViewportChange } from "@/lib/viewport";
 
 /**
  * Full-screen pixel canvas. Internal resolution is ~200px on the short side and scaled up crisply.
@@ -62,9 +62,17 @@ export function GameStage({
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext("2d")!;
     const size = { W: 300, H: 176 };
+    let lastW = 0;
+    let lastH = 0;
     const resize = () => {
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
+      // size from the box the canvas is really drawn in (on iPhones window.innerHeight can disagree
+      // with the 100dvh game screen while the browser bars move, which stretched the pixel art)
+      const box = (canvas.parentElement ?? canvas).getBoundingClientRect();
+      const vw = Math.round(box.width) || window.innerWidth;
+      const vh = Math.round(box.height) || window.innerHeight;
+      if (vw === lastW && vh === lastH) return;
+      lastW = vw;
+      lastH = vh;
       // ~200 internal px on the short side keeps the pixel art chunky on any screen shape.
       let H = baseH;
       let W = Math.round((H * vw) / vh);
@@ -88,6 +96,9 @@ export function GameStage({
     resize();
     // turning the phone sideways (or back) re-fits the game to the new shape
     const stopFitting = onViewportChange(resize);
+    const watchBox = new ResizeObserver(resize);
+    if (canvas.parentElement) watchBox.observe(canvas.parentElement);
+    const stopPhoneGestures = holdPhoneGestures();
     const detach = input.attach();
 
     let raf = 0;
@@ -106,6 +117,8 @@ export function GameStage({
     return () => {
       cancelAnimationFrame(raf);
       stopFitting();
+      watchBox.disconnect();
+      stopPhoneGestures();
       detach();
     };
   }, [input, baseH, portraitScale, cover?.w, cover?.h, cover?.minW]);
@@ -182,14 +195,17 @@ export function TouchControls({ input, actionLabel }: { input: Input; actionLabe
             />
           </>
         ) : (
-          <span className="pointer-events-none absolute bottom-8 left-8 flex h-24 w-24 items-center justify-center rounded-full border-4 border-dashed border-white/70 bg-black/15 text-center font-pixel text-xs leading-tight text-white">
+          <span
+            className="pointer-events-none absolute flex h-24 w-24 items-center justify-center rounded-full border-4 border-dashed border-white/70 bg-black/15 text-center font-pixel text-xs leading-tight text-white"
+            style={{ bottom: "calc(2rem + var(--safe-b))", left: "calc(2rem + var(--safe-l))" }}
+          >
             drag
             <br />
             to walk
           </span>
         )}
       </div>
-      <div className="absolute bottom-6 right-5 z-10">
+      <div className="absolute z-10" style={{ bottom: "calc(1.5rem + var(--safe-b))", right: "calc(1.25rem + var(--safe-r))" }}>
         <button
           aria-label={actionLabel ?? "Action"}
           className={`h-20 w-20 touch-none rounded-full border-4 border-black font-pixel text-sm leading-tight text-white shadow-[0_4px_0_#000] active:translate-y-1 active:shadow-none ${actionLabel ? "bg-[#f04040]" : "bg-[#7c7c7c]"}`}
@@ -209,7 +225,8 @@ export function DialogueBox({ speaker, name, text, more, onNext }: { speaker?: R
   return (
     <button
       onClick={onNext}
-      className="absolute inset-x-3 bottom-3 z-20 mx-auto flex max-w-3xl items-start gap-3 border-4 border-black bg-[#fcf0c8] p-3 text-left shadow-[4px_4px_0_#000] sm:inset-x-6 sm:p-4"
+      className="absolute z-20 mx-auto flex max-w-3xl items-start gap-3 border-4 border-black bg-[#fcf0c8] p-3 text-left shadow-[4px_4px_0_#000] sm:p-4"
+      style={{ bottom: "calc(0.75rem + var(--safe-b))", left: "calc(0.75rem + var(--safe-l))", right: "calc(0.75rem + var(--safe-r))" }}
       aria-live="polite"
     >
       {speaker && <span className="shrink-0">{speaker}</span>}

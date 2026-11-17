@@ -235,7 +235,7 @@ export function RacePark({ party = null }: { party?: string | null }) {
   return (
     <div className="fixed inset-0 overflow-hidden bg-black" style={{ touchAction: "none", height: "100dvh" }}>
       <GameStage input={input} frozen={false} update={update} draw={draw} onAction={() => near !== null && go(near)} label="The Frost Peaks Race Park: five snowy race tracks. Walk onto a start line and press E to race." />
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-start justify-between gap-2 p-2" style={{ paddingTop: "max(0.5rem, env(safe-area-inset-top))" }}>
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-wrap items-start justify-between gap-2 hud-top">
         <div className="pointer-events-auto flex flex-wrap gap-2">
           <HudButton onClick={() => router.push("/hub")} label="Back to the world map">◀</HudButton>
           <span className="flex min-h-[40px] items-center border-4 border-black bg-[#e8f4fc] px-2 font-pixel text-sm text-black shadow-[3px_3px_0_#000]">🏁 Frost Peaks Race Park · {done}/{RACES.length}</span>

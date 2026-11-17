@@ -406,7 +406,7 @@ function ArenaRoom() {
       <BubbleLayer scene={scene} onTap={(id) => setMenu(id)} />
 
       {/* top bar */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex flex-wrap items-start justify-between gap-2 p-2" style={{ paddingTop: "max(0.5rem, env(safe-area-inset-top))" }}>
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex flex-wrap items-start justify-between gap-2 hud-top">
         <div className="pointer-events-auto flex flex-wrap gap-2">
           <HudButton onClick={() => router.push("/hub")} label="Back to the map">◀</HudButton>
           <span className={`${chip} bg-[#fcc838]`}>⚔ {hostName} arena</span>

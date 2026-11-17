@@ -66,6 +66,18 @@ export function WorldGame({ pathwayId, party = null }: { pathwayId: string; part
   const [fainted, setFainted] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [touch, setTouch] = useState(false);
+  // the top buttons wrap onto a second row on narrow phones, so cards below them follow its real height
+  const hudRef = useRef<HTMLDivElement>(null);
+  const [hudH, setHudH] = useState(56);
+  useEffect(() => {
+    const el = hudRef.current;
+    if (!el) return;
+    const fit = () => setHudH(Math.round(el.getBoundingClientRect().height));
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const [tipSeen, setTipSeen] = useState(false);
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -246,7 +258,7 @@ export function WorldGame({ pathwayId, party = null }: { pathwayId: string; part
 
       {/* playing with a friend */}
       {coop && (
-        <div className="pointer-events-auto absolute left-1/2 top-[3.6rem] z-20 flex -translate-x-1/2 flex-wrap items-center justify-center gap-1">
+        <div className="pointer-events-auto absolute left-1/2 z-20 flex w-max max-w-[calc(100%-1rem)] -translate-x-1/2 flex-wrap items-center justify-center gap-1" style={{ top: hudH }}>
           <span className="border-4 border-black bg-[#f4d8e4] px-2 py-1 font-pixel text-xs text-black shadow-[3px_3px_0_#000]">
             👥 {net.status !== "live" ? "Connecting..." : net.peers.length ? `With ${net.peers.map((p) => p.name).join(", ")}` : "Waiting for your friend..."}
           </span>
@@ -278,7 +290,7 @@ export function WorldGame({ pathwayId, party = null }: { pathwayId: string; part
         </div>
       )}
       {joinOffer && (
-        <div className="absolute inset-x-3 top-[7.5rem] z-30 mx-auto flex max-w-sm flex-col gap-2 border-4 border-black bg-[#fcf0c8] p-3 text-black shadow-[4px_4px_0_#000]" role="alertdialog" aria-label="Join your friend">
+        <div style={{ top: `calc(${hudH}px + ${coop ? "3.5rem" : "0.75rem"})` }} className="absolute inset-x-3 z-30 mx-auto flex max-w-sm flex-col gap-2 border-4 border-black bg-[#fcf0c8] p-3 text-black shadow-[4px_4px_0_#000]" role="alertdialog" aria-label="Join your friend">
           <p className="text-sm">
             <b>{joinOffer.name}</b> went into <b>{joinOffer.house}</b>. Join them?
           </p>
@@ -294,16 +306,16 @@ export function WorldGame({ pathwayId, party = null }: { pathwayId: string; part
       )}
 
       {/* HUD */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-2 p-2">
-        <div className="pointer-events-auto flex flex-wrap gap-2">
+      <div ref={hudRef} className="hud-top pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-2">
+        <div className="pointer-events-auto flex min-w-0 flex-wrap gap-1.5 sm:gap-2">
           <HudButton onClick={() => router.push("/hub")} label="World map">🗺 Map</HudButton>
           <HudButton onClick={() => setMenu("houses")}>Quests</HudButton>
           <HudButton onClick={() => setMenu("shop")} label="Shop">🛒<span className="hidden sm:inline">&nbsp;Shop</span></HudButton>
           <HudButton onClick={() => social.openFriends()} label="Friends">👥<span className="hidden sm:inline">&nbsp;Friends</span></HudButton>
         </div>
         <div className="hidden border-4 border-black bg-[#d82800] px-3 py-1 font-pixel text-white shadow-[3px_3px_0_#000] lg:block">{pathway.world}</div>
-        <div className="pointer-events-auto flex flex-col items-end gap-1">
-          <div className="flex gap-2">
+        <div className="pointer-events-auto flex shrink-0 flex-col items-end gap-1">
+          <div className="flex gap-1.5 sm:gap-2">
             <span className="flex min-h-[40px] items-center gap-1 border-4 border-black bg-[#fcc838] px-2 font-pixel text-sm text-black shadow-[3px_3px_0_#000]" aria-label={`${state.rewards.crystals} gems, ${lit} of ${houses.length} quests done`}>
               <span className="text-[#a8105c]">◆</span> {state.rewards.crystals}
               <span className="hidden sm:inline">· ☀ {lit}/{houses.length}</span>
@@ -315,7 +327,7 @@ export function WorldGame({ pathwayId, party = null }: { pathwayId: string; part
       </div>
 
       {/* weapons + potion */}
-      <div className={`pointer-events-auto absolute z-20 flex items-center gap-2 ${touch ? "bottom-28 right-3" : "bottom-3 right-3"}`}>
+      <div className="pointer-events-auto absolute z-20 flex items-center gap-2" style={{ bottom: `calc(${touch ? "7rem" : "0.75rem"} + var(--safe-b))`, right: "calc(0.75rem + var(--safe-r))" }}>
         <WeaponBar weapon={weapon} owned={owned} onPick={setWeapon} />
         <button onClick={drink} className="h-10 border-4 border-black bg-white px-2 font-pixel text-sm shadow-[2px_2px_0_#000]" aria-label={`Drink a heart potion (${state.inv.potion ?? 0} left)`}>
           🧪{state.inv.potion ?? 0}
@@ -324,7 +336,8 @@ export function WorldGame({ pathwayId, party = null }: { pathwayId: string; part
       {touch && (
         <button
           aria-label="Attack"
-          className="absolute bottom-6 right-28 z-20 h-16 w-16 touch-none rounded-full border-4 border-black bg-[#3c8cf8] text-2xl shadow-[0_4px_0_#000] active:translate-y-1"
+          style={{ bottom: "calc(1.5rem + var(--safe-b))", right: "calc(7rem + var(--safe-r))" }}
+          className="absolute z-20 h-16 w-16 touch-none rounded-full border-4 border-black bg-[#3c8cf8] text-2xl shadow-[0_4px_0_#000] active:translate-y-1"
           onPointerDown={(e) => {
             e.preventDefault();
             input.pressAttack();
@@ -337,7 +350,7 @@ export function WorldGame({ pathwayId, party = null }: { pathwayId: string; part
       )}
 
       {near?.type === "house" && nh && room && menu === "none" && closedCard !== nearKey && (
-        <div className="absolute inset-x-3 top-[4.5rem] z-20 mx-auto max-w-md border-4 border-black bg-[#fcf0c8] p-3 shadow-[4px_4px_0_#000]" aria-live="polite">
+        <div style={{ top: `calc(${hudH}px + ${coop ? "3.5rem" : "0.75rem"})` }} className="absolute inset-x-3 z-20 mx-auto max-w-md border-4 border-black bg-[#fcf0c8] p-3 shadow-[4px_4px_0_#000]" aria-live="polite">
           <button type="button" onClick={() => setClosedCard(nearKey)} aria-label="Close this card" className="absolute -right-3 -top-3 flex h-8 w-8 items-center justify-center border-4 border-black bg-[#d82800] font-pixel text-sm text-white shadow-[2px_2px_0_#000]">
             ✕
           </button>
@@ -360,7 +373,7 @@ export function WorldGame({ pathwayId, party = null }: { pathwayId: string; part
         </div>
       )}
       {near?.type === "shop" && menu === "none" && closedCard !== nearKey && (
-        <div className="absolute inset-x-3 top-[4.5rem] z-20 mx-auto flex max-w-sm items-center justify-between gap-2 border-4 border-black bg-[#fcf0c8] p-3 shadow-[4px_4px_0_#000]">
+        <div style={{ top: `calc(${hudH}px + ${coop ? "3.5rem" : "0.75rem"})` }} className="absolute inset-x-3 z-20 mx-auto flex max-w-sm items-center justify-between gap-2 border-4 border-black bg-[#fcf0c8] p-3 shadow-[4px_4px_0_#000]">
           <button type="button" onClick={() => setClosedCard(nearKey)} aria-label="Close this card" className="absolute -right-3 -top-3 flex h-8 w-8 items-center justify-center border-4 border-black bg-[#d82800] font-pixel text-sm text-white shadow-[2px_2px_0_#000]">
             ✕
           </button>

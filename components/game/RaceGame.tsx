@@ -221,7 +221,7 @@ export function RaceGame({ race, level, party = null }: { race: RaceDef; level: 
       <GameStage input={input} frozen={false} update={stepRace} draw={draw} onAction={() => undefined} label={`${race.arena}: a race track in the village`} />
 
       {/* top bar */}
-      <div className="absolute inset-x-0 top-0 z-10 flex flex-wrap items-center justify-between gap-2 p-2" style={{ paddingTop: "max(0.5rem, env(safe-area-inset-top))" }}>
+      <div className="absolute inset-x-0 top-0 z-10 flex flex-wrap items-center justify-between gap-2 hud-top">
         <h1 className="font-pixel text-lg text-white [text-shadow:2px_2px_0_#000] sm:text-2xl">
           {race.icon} {race.arena}
         </h1>
@@ -273,7 +273,7 @@ export function RaceGame({ race, level, party = null }: { race: RaceDef; level: 
 
       {/* controls: point where you want to go (keys or the thumbstick); Slow eases off */}
       <TouchControls input={input} actionLabel={null} />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex select-none items-end justify-end gap-2 p-2" style={{ paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))" }}>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex select-none items-end justify-end gap-2 p-2" style={{ paddingBottom: "max(0.5rem, var(--safe-b))", paddingRight: "max(0.5rem, var(--safe-r))" }}>
         <label className="pointer-events-auto mr-auto hidden items-center gap-2 font-pixel text-sm text-white [text-shadow:1px_1px_0_#000] md:flex">
           <input type="checkbox" checked={autoGas} onChange={(e) => setAutoGas(e.target.checked)} /> Easy drive (keeps going by itself)
         </label>

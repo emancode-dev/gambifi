@@ -276,3 +276,48 @@ body::after {
   --line: 0 0 0;
   color-scheme: light;
 }
+
+/* ---------- phones: notches, home bars and touch gestures ---------- */
+
+/* Space kept clear of the notch, rounded corners and home bar (zero on screens without them).
+   The app draws edge to edge (viewport-fit=cover), so anything pinned to an edge adds these. */
+:root {
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+}
+
+/* A bar of buttons along the top of a game screen. */
+.hud-top {
+  padding: max(0.5rem, var(--safe-t)) max(0.5rem, var(--safe-r)) 0.5rem max(0.5rem, var(--safe-l));
+}
+
+/* Buttons react straight away: no double-tap zoom, no grey flash on tap. */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* While a game is on screen (set by GameStage): no pull-to-refresh or rubber-band bounce,
+   and a long press on the joystick or a button doesn't select text or pop up the copy menu. */
+html.qw-playing,
+html.qw-playing body {
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+html.qw-playing input,
+html.qw-playing textarea {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+canvas {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
