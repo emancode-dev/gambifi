@@ -173,12 +173,15 @@ export function FarmGame() {
           </span>
         </div>
         <HudButton onClick={() => setPaused(true)} label="Pause">❚❚</HudButton>
+        {/* the goal sits in the HUD's own flow, so it stays below the buttons however many rows they wrap onto */}
+        {stage && !dialog && (
+          <div className="flex basis-full justify-center">
+            <p className="w-fit max-w-full border-4 border-black bg-[#fcf0c8] px-3 py-1 text-center font-pixel text-sm text-black shadow-[3px_3px_0_#000] sm:max-w-[92%]">
+              {stage.title}: {stage.goal(sim.save)}
+            </p>
+          </div>
+        )}
       </div>
-      {stage && !dialog && (
-        <p className="pointer-events-none absolute inset-x-0 top-16 z-10 mx-auto w-fit max-w-[92%] border-4 border-black bg-[#fcf0c8] px-3 py-1 text-center font-pixel text-sm text-black shadow-[3px_3px_0_#000]">
-          {stage.title}: {stage.goal(sim.save)}
-        </p>
-      )}
       {toast && !dialog && <p className="pointer-events-none absolute inset-x-0 bottom-28 z-10 mx-auto w-fit max-w-[90%] border-4 border-black bg-white px-3 py-1 text-center text-sm text-black shadow-[3px_3px_0_#000]">{toast}</p>}
       <p className="pointer-events-none absolute bottom-2 left-2 z-10 hidden border-2 border-black bg-white/90 px-2 py-0.5 text-xs text-black md:block">
         Space: swing · E: build / sell · Prices: egg {PRICE.egg}, milk {PRICE.milk}, meat {PRICE.meat}

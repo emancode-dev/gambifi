@@ -44,7 +44,7 @@ export default function Landing() {
       <main id="main">
         {/* ---------------------------------------------------------------- hero */}
         <section className="relative overflow-hidden border-b-4 border-black bg-[linear-gradient(#5cb8f0_0%,#9fdcf8_55%,#8cc85a_55%)]">
-          <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-8 sm:py-12 md:grid-cols-[1.1fr_1fr]">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-4 py-8 sm:py-12 md:grid-cols-[1.1fr_1fr]">
             <div className="space-y-4">
               <h1 className="flex items-center gap-3">
                 <Logo size={56} />
@@ -80,7 +80,7 @@ export default function Landing() {
             </div>
             <div className="pixel-panel bg-[#fcf0c8] p-3">
               <WorldThumb biome="meadow" building="cottageA" hero={hero} label="Your hero outside a cottage in the Silent Village" />
-              <div className="mt-3 flex items-end justify-around" aria-hidden>
+              <div className="mt-3 flex flex-wrap items-end justify-around gap-y-2" aria-hidden>
                 <PixelSprite look={hero} gear={gear} held={{ kind: "sword", level: 1, swing: null }} size={80} />
                 <PixelSprite look={NPCS.wren} size={64} />
                 <PixelSprite look={NPCS.odo} size={64} dir="left" />
@@ -92,7 +92,7 @@ export default function Landing() {
 
         {/* ---------------------------------------------------------------- what's inside: a little world with everything in it circling round */}
         <section id="features" className="scroll-mt-20 overflow-hidden border-b-4 border-black bg-[radial-gradient(ellipse_at_center,#2c2450,#141024_70%)] py-12 text-white">
-          <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 md:grid-cols-[1fr_1.1fr]">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 md:grid-cols-[1fr_1.1fr]">
             <div className="space-y-3">
               <h2 className="title-outline font-pixel text-3xl sm:text-5xl">What&apos;s inside</h2>
               <p className="text-lg text-white/90">A whole little world. Keys and gems, swords and shields, eggs, milk and honey, maps and scrolls, and the friends you meet along the way.</p>
@@ -134,7 +134,7 @@ export default function Landing() {
 
         {/* ---------------------------------------------------------------- safety */}
         <section id="safety" className="scroll-mt-20 border-y-4 border-black bg-[#e8f4e0] py-10 text-[#1a1620]">
-          <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 md:grid-cols-[1fr_280px]">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-4 md:grid-cols-[1fr_280px]">
             <div className="space-y-4">
               <div className="space-y-2">
                 <h2 className="font-pixel text-3xl">You&apos;re in control</h2>

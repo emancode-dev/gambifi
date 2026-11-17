@@ -184,18 +184,18 @@ export function FeatureTrail({ features }: { features: Feature[] }) {
               className={`flex items-center md:min-h-[200px] ${right ? "md:justify-end" : "md:justify-start"}`}
             >
               {/* a waypoint on the trail */}
-              <span className="relative z-10 mr-4 flex h-12 w-12 shrink-0 items-center justify-center border-4 border-black bg-[#d82800] font-pixel text-lg text-white shadow-[3px_3px_0_#000] md:hidden">{i + 1}</span>
+              <span className="relative z-10 mr-3 flex h-12 w-12 shrink-0 items-center justify-center border-4 border-black bg-[#d82800] font-pixel text-lg text-white shadow-[3px_3px_0_#000] md:hidden">{i + 1}</span>
               <div
-                className={`relative w-full max-w-md border-4 border-black bg-[#fff8e8] p-5 text-[#1a1620] shadow-[6px_6px_0_rgba(0,0,0,0.5)] transition-all duration-700 ease-out motion-reduce:transition-none md:w-[46%] ${
+                className={`relative w-full min-w-0 max-w-md border-4 border-black bg-[#fff8e8] p-4 text-[#1a1620] sm:p-5 shadow-[6px_6px_0_rgba(0,0,0,0.5)] transition-all duration-700 ease-out motion-reduce:transition-none md:w-[46%] ${
                   shown ? "translate-x-0 opacity-100" : `${right ? "md:translate-x-12" : "md:-translate-x-12"} translate-y-4 opacity-0`
                 }`}
               >
                 <span className="absolute -top-4 left-4 hidden h-9 w-9 items-center justify-center border-4 border-black bg-[#d82800] font-pixel text-white md:flex">{i + 1}</span>
-                <div className="flex items-start gap-4">
-                  <span className="flex h-16 w-16 shrink-0 items-center justify-center border-4 border-black bg-[linear-gradient(#fdf0c8,#f4dca0)] shadow-[3px_3px_0_#000]">
-                    <ItemIconImg icon={f.icon} className="h-10 w-10" />
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <span className="flex h-12 w-12 shrink-0 sm:h-16 sm:w-16 items-center justify-center border-4 border-black bg-[linear-gradient(#fdf0c8,#f4dca0)] shadow-[3px_3px_0_#000]">
+                    <ItemIconImg icon={f.icon} className="h-8 w-8 sm:h-10 sm:w-10" />
                   </span>
-                  <div>
+                  <div className="min-w-0 [overflow-wrap:anywhere]">
                     <h3 className="font-pixel text-xl leading-tight">{f.title}</h3>
                     <p className="mt-1">{f.text}</p>
                   </div>

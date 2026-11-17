@@ -127,7 +127,7 @@ export function ShopPanel() {
   const dir = DIRS[turn % 4];
 
   return (
-    <div className="grid gap-4 md:grid-cols-[240px_1fr]">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-[240px_1fr]">
       {/* the hero, live, on the shop's fitting stage */}
       <div className="flex flex-col items-center gap-2 md:sticky md:top-0 md:self-start">
         <div

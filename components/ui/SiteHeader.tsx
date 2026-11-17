@@ -32,10 +32,10 @@ export function SiteHeader({ sections = false }: { sections?: boolean }) {
 
   return (
     <header className="sticky top-0 z-40 border-b-4 border-black bg-[#d82800] shadow-[0_4px_0_rgb(0_0_0/0.35)]" style={{ paddingTop: "env(safe-area-inset-top)" }}>
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2">
-        <Link href="/" className="flex items-center gap-2" aria-label="Main Quest, home">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:px-4">
+        <Link href="/" className="flex min-w-0 items-center gap-2" aria-label="Main Quest, home">
           <Logo size={30} />
-          <span className="title-outline font-pixel text-xl sm:text-2xl">Main Quest</span>
+          <span className="title-outline whitespace-nowrap font-pixel text-lg max-[300px]:sr-only min-[400px]:text-xl sm:text-2xl">Main Quest</span>
         </Link>
         <nav aria-label="Site" className="hidden items-center gap-1 font-pixel text-sm md:flex">
           {links.map(([href, label]) => (
@@ -49,8 +49,8 @@ export function SiteHeader({ sections = false }: { sections?: boolean }) {
             Play ▶
           </Link>
         </nav>
-        <div className="flex items-center gap-2 md:hidden">
-          <Link href={playHref} className="flex min-h-[40px] items-center border-4 border-black bg-[#fcc838] px-3 font-pixel text-sm text-black">
+        <div className="flex shrink-0 items-center gap-2 md:hidden">
+          <Link href={playHref} className="flex min-h-[40px] items-center whitespace-nowrap border-4 border-black bg-[#fcc838] px-3 font-pixel text-sm text-black">
             Play ▶
           </Link>
           <button className="min-h-[40px] min-w-[44px] border-4 border-black bg-white font-pixel text-black" aria-expanded={open} aria-controls="site-menu" aria-label="Menu" onClick={() => setOpen((o) => !o)}>

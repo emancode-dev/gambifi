@@ -103,7 +103,7 @@ export default function Character() {
   return (
     <PageShell wide>
       <h1 className="title-outline font-pixel text-4xl">Create your hero</h1>
-      <div className="mt-5 grid gap-6 md:grid-cols-[260px_1fr]">
+      <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-[260px_1fr]">
         <div className="pixel-panel flex flex-col items-center gap-3 p-4 md:sticky md:top-4 md:self-start">
           <div className="flex h-[200px] w-full items-end justify-center border-4 border-black bg-[linear-gradient(#8cd0fc_0_60%,#78cc50_60%)]">
             <PixelSprite look={a} size={180} dir={DIRS[turn]} frame={frame} label="Your character preview" />

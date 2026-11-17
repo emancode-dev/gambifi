@@ -321,3 +321,10 @@ canvas {
   -webkit-user-select: none;
   user-select: none;
 }
+
+/* Never let one wide thing make the whole page slide sideways on a phone.
+   (clip, unlike hidden, keeps the sticky header working) */
+html,
+body {
+  overflow-x: clip;
+}
